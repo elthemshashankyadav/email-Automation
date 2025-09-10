@@ -1,0 +1,217 @@
+{
+  "name": "My workflow 10",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Workflows Registration",
+        "formDescription": "Hey there, glad to meet you.\nPlease fill the below details so we can connect.\n",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "enter the name"
+            },
+            {
+              "fieldLabel": "Gender",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Male"
+                  },
+                  {
+                    "option": "Female"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "enter the mail"
+            },
+            {
+              "fieldLabel": "Profession",
+              "placeholder": "text"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5966bf2f-c238-4523-8859-d82f9d6f0568",
+      "name": "On form submission",
+      "webhookId": "4971939c-2900-4346-9ea2-a13ad6b7cd46"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MAMHfNQMKw2rxNFaVU57JA8W9wAhBioI6HMuCASX-34",
+          "mode": "list",
+          "cachedResultName": "insta workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MAMHfNQMKw2rxNFaVU57JA8W9wAhBioI6HMuCASX-34/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MAMHfNQMKw2rxNFaVU57JA8W9wAhBioI6HMuCASX-34/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Gender": "={{ $json.Gender }}",
+            "Email": "={{ $json.Email }}",
+            " Profession": "={{ $json.Profession }}",
+            "Time": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Profession",
+              "displayName": " Profession",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fe4788a1-5754-4984-a44d-9854c4cb9215",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o144GT5fnOnasczY",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": " Workflow Registration",
+        "emailType": "text",
+        "message": "Thank you for registration !\n\nOur team connect with you shortly.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "79d5a9ac-9a5f-46d0-a5b4-a7623f07d4cc",
+      "name": "Send a message",
+      "webhookId": "25b2c09a-661d-4380-ad56-48b94439f778",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "tKc2COoiLlyWoqz6",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7649903f-1a32-4b92-b473-abb0086a45f5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ce5dfcdc7c869eb47be4ae13fe4e48424ef397587fa6515a823bf187d83501d8"
+  },
+  "id": "YXCwothsGMRVnZRp",
+  "tags": [
+    {
+      "createdAt": "2025-09-06T11:01:55.867Z",
+      "updatedAt": "2025-09-06T11:01:55.867Z",
+      "id": "HqiMzBU3gsrwTZgV",
+      "name": "learnn8n"
+    }
+  ]
+}
